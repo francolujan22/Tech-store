@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tech Import Store - Tienda Tecnología</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+</head>
+<body class="text-gray-900">
+
+    <nav id="main-nav" class="bg-white shadow-xl p-6 border-b border-gray-200">
+        <div class="container mx-auto flex flex-col md:flex-row justify-between items-center space-y-4 md:space-y-0">
+            <h2 class="text-3xl font-bold text-indigo-600">Tech Import</h2>
+            <input id="search-bar" type="text" placeholder="Buscar productos..." class="search-bar px-4 py-2 border border-gray-300 rounded-full focus:outline-none focus:ring-2 focus:ring-indigo-500 w-full md:w-64">
+            <button id="cart-toggle" class="btn-modern-cart">
+                <i class="fas fa-shopping-cart"></i>
+                <span class="ml-2">Carrito (<span id="cart-count">0</span>)</span>
+            </button>
+        </div>
+        <div class="container mx-auto mt-4 flex flex-wrap justify-center space-x-4">
+            <button class="category-btn btn-modern opacity-90" onclick="filterCategory('all')">Todos</button>
+            <button class="category-btn btn-modern opacity-90" onclick="filterCategory('telefono')">Teléfonos</button>
+            <button class="category-btn btn-modern opacity-90" onclick="filterCategory('computadora')">Computadoras</button>
+            <button class="category-btn btn-modern opacity-90" onclick="filterCategory('audio')">Audio</button>
+        </div>
+    </nav>
+    <section class="hero-section flex items-center justify-center">
+        <div class="hero-content">
+            <h1 class="text-5xl md:text-6xl font-extrabold mb-6">TechImport Store</h1>
+            <p class="text-xl md:text-2xl font-light">Importador líder de productos tecnológicos avanzados para el hogar, oficina y gaming.</p>
+        </div>
+    </section>
+
+    <main class="container mx-auto px-4 py-12">
+        <div id="products-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-8">
+        </div>
+    </main>
+
+    <div id="cart-sidebar" class="cart-sidebar flex flex-col">
+        <div class="p-6 bg-indigo-50 border-b border-indigo-200 flex justify-between items-center">
+            <h3 class="text-2xl font-semibold text-indigo-800">Tu Carrito</h3>
+            <button id="close-cart" class="text-gray-500 hover:text-gray-700 text-xl"><i class="fas fa-times"></i></button>
+        </div>
+        <div class="flex-1 overflow-y-auto p-4 space-y-4" id="cart-items">
+        </div>
+        <div class="p-6 bg-white border-t border-gray-200">
+            <div class="flex justify-between items-center mb-4">
+                <span class="text-lg font-semibold">Total:</span>
+                <span class="text-2xl font-bold text-indigo-600">$<span id="total-price">0.00</span></span>
+            </div>
+            <button id="checkout-btn" class="btn-modern w-full disabled:opacity-50 disabled:cursor-not-allowed" disabled onclick="openCheckout()">
+                <i class="fas fa-credit-card mr-2"></i>Proceder al Checkout
+            </button>
+        </div>
+    </div>
+
+    <div id="checkout-modal" class="fixed inset-0 bg-black bg-opacity-60 flex items-center justify-center hidden z-1100">
+        <div class="bg-white p-8 rounded-2xl w-full max-w-md mx-4 shadow-2xl relative">
+            <button id="close-checkout" class="close-btn">&times;</button>
+            <h3 class="text-2xl font-extrabold mb-6 text-center text-indigo-800">Información de Envío y Pago</h3>
+            <form id="checkout-form" class="space-y-4">
+                <input type="text" placeholder="Nombre Completo" class="w-full px-3 py-3 border border-gray-300 rounded-xl focus:outline-none focus:border-indigo-500 font-semibold" required>
+                <input type="email" placeholder="Correo Electrónico" class="w-full px-3 py-3 border border-gray-300 rounded-xl focus:outline-none focus:border-indigo-500 font-semibold" required>
+                <input type="text" placeholder="Dirección de Envío" class="w-full px-3 py-3 border border-gray-300 rounded-xl focus:outline-none focus:border-indigo-500 font-semibold" required>
+                <input type="tel" placeholder="Teléfono" class="w-full px-3 py-3 border border-gray-300 rounded-xl focus:outline-none focus:border-indigo-500 font-semibold" required>
+                <input type="text" placeholder="Número de Tarjeta" class="w-full px-3 py-3 border border-gray-300 rounded-xl focus:outline-none focus:border-indigo-500 font-semibold" required pattern="\d{16}">
+                <div class="flex space-x-2">
+                    <input type="text" placeholder="MM/YY" class="w-1/2 px-3 py-3 border border-gray-300 rounded-xl focus:outline-none focus:border-indigo-500 font-semibold" required pattern="\d{2}/\d{2}">
+                    <input type="text" placeholder="CVV" class="w-1/2 px-3 py-3 border border-gray-300 rounded-xl focus:outline-none focus:border-indigo-500 font-semibold" required pattern="\d{3}">
+                </div>
+                <button type="submit" class="btn-modern w-full py-3 text-lg">
+                    <i class="fas fa-lock mr-2"></i>Confirmar Compra
+                </button>
+            </form>
+        </div>
+    </div>
+    <script src="prueba.js"></script>
+</body>
+</html>
